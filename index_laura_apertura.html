@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#654477">
+<title>4 letras, una historia | José Miguel & Laura</title>
+
+<style>
+
+/* =========================================
+   1. COLORES Y CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --cream: #f4eff8;
+    --paper: #fffaff;
+    --wine: #654477;
+    --rose: #a987c5;
+    --sand: #d7c6e8;
+    --ink: #403548;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* =========================================
+   2. PORTADA PRINCIPAL
+========================================= */
+
+.hero {
+    min-height: 92vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 32px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(39,25,48,.18), rgba(39,25,48,.68)),
+        linear-gradient(135deg, #cbb6df, #8d6aa8 58%, #40334f);
+    color: #fffaf4;
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 80%,
+        rgba(231,211,255,.38),
+        transparent 48%
+    );
+    pointer-events: none;
+}
+
+.hero-inner {
+    position: relative;
+    max-width: 760px;
+}
+
+.date {
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    font: 600 11px Arial, sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 10vw, 90px);
+    line-height: 1.02;
+    font-weight: 400;
+    font-style: italic;
+    margin: 22px 0 12px;
+}
+
+.names {
+    font: 500 14px Arial, sans-serif;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 520px;
+    margin: 20px auto 28px;
+}
+
+.heart {
+    font-size: 25px;
+    color: #eadbff;
+}
+
+.scroll {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff99;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font: 12px Arial, sans-serif;
+    letter-spacing: .1em;
+}
+
+
+/* =========================================
+   3. REPRODUCTOR DE MÚSICA
+========================================= */
+
+.music {
+    position: fixed;
+    z-index: 5;
+    right: 14px;
+    top: 14px;
+    background: #fffaffed;
+    color: var(--wine);
+    border: 1px solid #dfd1eb;
+    border-radius: 30px;
+    padding: 9px 13px;
+    box-shadow: 0 5px 20px #34232b22;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font: 12px Arial, sans-serif;
+}
+
+.music button {
+    border: 0;
+    background: var(--wine);
+    color: white;
+    border-radius: 20px;
+    padding: 7px 11px;
+    cursor: pointer;
+}
+
+.music small {
+    max-width: 130px;
+}
+
+
+/* =========================================
+   4. SECCIONES Y CONTENEDORES
+========================================= */
+
+section {
+    padding: 76px 20px;
+}
+
+.wrap {
+    max-width: 900px;
+    margin: auto;
+}
+
+.eyebrow {
+    text-align: center;
+    color: var(--rose);
+    font: 600 11px Arial, sans-serif;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--wine);
+    margin: 8px 0 18px;
+}
+
+.intro {
+    max-width: 690px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   5. TARJETAS DE TEXTO
+========================================= */
+
+.paper {
+    background: var(--paper);
+    border: 1px solid #e3d8ec;
+    border-radius: 22px;
+    padding: clamp(22px, 5vw, 42px);
+    box-shadow: 0 18px 55px #49335f12;
+}
+
+
+/* =========================================
+   6. LAS CUATRO LETRAS: AMOR
+========================================= */
+
+.chapters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.chapter {
+    background: var(--paper);
+    border: 1px solid #e3d8ec;
+    border-radius: 20px;
+    padding: 24px;
+    min-height: 220px;
+}
+
+.letter {
+    font-size: 58px;
+    line-height: 1;
+    color: var(--rose);
+    font-style: italic;
+}
+
+.chapter h3 {
+    margin: 8px 0;
+    color: var(--wine);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.chapter p {
+    margin: 0;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   7. ÁLBUM DE FOTOGRAFÍAS
+========================================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.photo {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: transparent;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.photo img {
+    display: block;
+    position: static;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px 18px 0 0;
+}
+
+.photo .caption {
+    position: static;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0;
+    background: var(--wine);
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   8. POEMA AMOR
+========================================= */
+
+.poem {
+    white-space: pre-line;
+    text-align: center;
+    font-size: 18px;
+    line-height: 2;
+    color: #594365;
+}
+
+.poem .stanza {
+    margin: 20px 0;
+}
+
+.poem b {
+    display: block;
+    color: var(--rose);
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 4px;
+}
+
+
+/* =========================================
+   9. DESPEDIDA FINAL
+========================================= */
+
+.final {
+    background: linear-gradient(145deg, #654477, #34283f);
+    color: #fff7ef;
+    text-align: center;
+}
+
+.final .section-title {
+    color: #f6edff;
+}
+
+.final p {
+    max-width: 650px;
+    margin: 12px auto;
+    font-size: 18px;
+}
+
+.signature {
+    font-style: italic;
+    font-size: 27px;
+    color: #e2c8f4;
+    margin-top: 24px;
+}
+
+
+/* =========================================
+   10. PIE DE PÁGINA
+========================================= */
+
+.footer {
+    text-align: center;
+    padding: 26px;
+    color: #806c91;
+    font: 11px Arial, sans-serif;
+    letter-spacing: .08em;
+}
+
+
+/* =========================================
+   11. ADAPTACIÓN A MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .chapters,
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chapter {
+        padding: 17px;
+        min-height: 235px;
+    }
+
+    .chapter h3 {
+        font-size: 18px;
+    }
+
+    .chapter p {
+        font-size: 14px;
+    }
+
+    .photo img {
+        height: 210px;
+    }
+
+    .photo .caption {
+        font-size: 12px;
+        padding: 9px 6px;
+    }
+
+    .music {
+        right: 8px;
+        top: 8px;
+    }
+
+    .music small {
+        display: none;
+    }
+
+    section {
+        padding: 58px 16px;
+    }
+}
+
+
+
+
+
+/* =========================================
+   12. APERTURA SORPRESA PARA LAURA
+========================================= */
+body.locked { overflow: hidden; }
+.opening {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 28px 22px;
+    overflow: hidden;
+    text-align: center;
+    color: #fffaff;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(210,174,238,.28), transparent 34%),
+      linear-gradient(145deg, #21152d 0%, #50345f 52%, #80609b 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+.opening::before,
+.opening::after {
+    content: "";
+    position: absolute;
+    width: 70vmin;
+    height: 70vmin;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 70px rgba(218,184,255,.12), inset 0 0 70px rgba(218,184,255,.08);
+    animation: orbitGlow 9s ease-in-out infinite alternate;
+}
+.opening::after { width: 95vmin; height: 95vmin; animation-delay: -4s; }
+.opening-content { position: relative; z-index: 1; width: min(100%, 560px); animation: arrive 1.4s both; }
+.opening-kicker { font: 600 11px Arial,sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #e8d5f7; }
+.opening-heart { margin: 24px auto 20px; font-size: 58px; color: #f5dffb; text-shadow: 0 0 18px #e8c4ff, 0 0 42px #bd8de5; animation: heartBeat 2s ease-in-out infinite; }
+.opening h1 { margin: 0; font-size: clamp(42px, 9vw, 68px); line-height: 1.08; font-weight: 400; font-style: italic; }
+.opening p { margin: 20px auto 30px; max-width: 390px; color: #eee2f6; font-size: 17px; }
+.opening-button { border: 1px solid rgba(255,255,255,.65); border-radius: 999px; padding: 14px 27px; color: #4a315b; background: #fff8ff; box-shadow: 0 8px 35px rgba(15,8,24,.25); cursor: pointer; font: 600 12px Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; transition: transform .25s, box-shadow .25s; }
+.opening-button:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(15,8,24,.35); }
+.opening-note { margin-top: 20px; color: #d7c2e8; font: 11px Arial,sans-serif; letter-spacing: .1em; }
+.opening.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+.sparkle { position: absolute; color: #fff; opacity: .65; text-shadow: 0 0 12px #fff; animation: twinkle 3s ease-in-out infinite; }
+.sparkle.s1 { top: 17%; left: 17%; font-size: 17px; }
+.sparkle.s2 { top: 24%; right: 16%; font-size: 12px; animation-delay: .8s; }
+.sparkle.s3 { bottom: 20%; left: 13%; font-size: 13px; animation-delay: 1.4s; }
+.sparkle.s4 { bottom: 17%; right: 15%; font-size: 19px; animation-delay: .4s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes heartBeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.13); } 28% { transform: scale(1); } 42% { transform: scale(1.08); } }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8); } 50% { opacity: .95; transform: scale(1.2); } }
+@keyframes orbitGlow { from { transform: scale(.94) rotate(-8deg); } to { transform: scale(1.06) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body class="locked">
+
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+ <span class="sparkle s1" aria-hidden="true">✦</span><span class="sparkle s2" aria-hidden="true">✧</span>
+ <span class="sparkle s3" aria-hidden="true">✧</span><span class="sparkle s4" aria-hidden="true">✦</span>
+ <div class="opening-content">
+  <div class="opening-kicker">Una pequeña sorpresa para ti</div>
+  <div class="opening-heart" aria-hidden="true">♥</div>
+  <h1 id="opening-title">Para Laura</h1>
+  <p>Hay historias que empiezan con un beso…<br>y se convierten en algo precioso.</p>
+  <button class="opening-button" id="openSurprise" type="button">Abrir mi sorpresa&nbsp; ♥</button>
+  <div class="opening-note">HECHO CON TODO MI CARIÑO · JOSÉ MIGUEL</div>
+ </div>
+</div>
+
+    
+<header class="hero">
+ <div class="hero-inner">
+  <div class="date">30 · 12 · 2026</div>
+  <h1>4 Meses,<br>una historia</h1>
+  <div class="names">José Miguel &amp; Laura</div>
+  <p>Cuatro meses juntos. Cuatro letras. Y una historia que acaba de empezar.</p>
+  <div class="heart">♥</div><br><br>
+  <a class="scroll" href="#comienzo">DESCUBRE NUESTRA HISTORIA ↓</a>
+ </div>
+</header>
+
+<section id="comienzo">
+ <div class="wrap">
+  <div class="eyebrow">Todo empezó sin saberlo</div>
+  <h2 class="section-title">Aquel día en la playa</h2>
+  <div class="paper intro">
+   Quién me iba a decir que un día en la playa acabaría convirtiéndose en una de las historias más bonitas de mi vida. Nos conocimos allí, y fui yo quien se atrevió a dar aquel primer beso. Sin saberlo, estaba dando el primer paso hacia algo que hoy significa muchísimo para mí.
+  </div>
+ </div>
+</section>
+
+<section style="background:#eee7f5">
+ <div class="wrap">
+  <div class="eyebrow">Cuatro meses resumidos en</div>
+  <h2 class="section-title">Cuatro letras: AMOR</h2>
+  <div class="chapters">
+   <article class="chapter"><div class="letter">A</div><h3>Aquel comienzo</h3><p>Una playa, dos personas que se encontraron sin practicamente conocerse, una chica hermosa y un primer beso que inició nuestra historia.</p></article>
+   <article class="chapter"><div class="letter">M</div><h3>Momentos nuestros</h3><p>Nuestro primer atardecer, el primer café, las tardes de compras y esas conversaciones en las que podemos ser nosotros mismos.</p></article>
+   <article class="chapter"><div class="letter">O</div><h3>Ojalá todo lo que queda</h3><p>Me ilusiona pensar en todos los lugares, planes, risas, experiencias y primeros momentos que todavía nos esperan juntos.</p></article>
+   <article class="chapter"><div class="letter">R</div><h3>Razones para elegirte</h3><p>Tu sonrisa, tus ojos, lo buena chica que eres, una novia espectacular, increíble y única. Son tantas las cosas que hacen que seas mi persona especial.</p></article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="eyebrow">Pequeños recuerdos, grandes momentos</div>
+  <h2 class="section-title">Nuestro pequeño álbum</h2>
+  <div class="gallery">
+ <div class="photo">
+    <img src="./empezo.jpeg" alt="Recuerdo de la playa">
+    <div class="caption">Donde empezó todo</div>
+</div>
+
+<div class="photo">
+    <img src="./atardecer.jpeg" alt="Primer atardecer">
+    <div class="caption">Nuestro primer atardecer</div>
+</div>
+
+<div class="photo">
+    <img src="./aventuras.jpeg" alt="Una salida juntos">
+    <div class="caption">Nuestras pequeñas aventuras</div>
+</div>
+
+<div class="photo">
+    <img src="./favorita.jpeg" alt="foto favorita">
+    <div class="caption">Una de mis fotos favoritas</div>
+</div>
+ </div>
+</section>
+
+<section style="background:#eee7f5">
+ <div class="wrap">
+  <div class="eyebrow">Para ti, Laura</div>
+  <h2 class="section-title">Mi primer amor</h2>
+  <div class="paper poem">
+   <div class="stanza"><b>A</b>Aquel día en la playa no sabía lo que iba a pasar,<br>ni que entre tanta gente te iba a encontrar.<br>Me atreví a darte aquel primer beso,<br>sin imaginar que acabarías siendo tanto para mí.</div>
+   <div class="stanza"><b>M</b>Momentos que parecen pequeños, pero lo significan todo:<br>Los dias en los que tan solo quiero verte, abrazarte, <br>cogerte de la mano y decirte una y mil veces que te quiero.<br>Y esas conversaciones en las que nos mostramos tal y como somos,<br>sin miedo a contar incluso aquello que nos cuesta.</div>
+   <div class="stanza"><b>O</b>Ojalá pudiera asomarme a todo lo que nos queda,<br>a los lugares que descubriremos y las risas que nos esperan.<br>Porque cuatro meses pueden parecer poco tiempo,<br>pero qué bonito es saber que esto acaba de comenzar.</div>
+   <div class="stanza"><b>R</b>Recuerdo tu sonrisa, tus ojos y tu forma de ser,<br>lo buena que eres conmigo y lo feliz que me haces sentir.<br>Y si algún día me preguntas qué significa para mí la palabra amor,<br>te diré que tiene cuatro letras, pero para mí tiene tu nombre: Laura.</div>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <div class="eyebrow" style="color:#e6b5a7">Y esto solo acaba de empezar</div>
+  <h2 class="section-title">Feliz cuarto mes,<br>mi princesa</h2>
+  <p>Gracias por tu sonrisa, por tus ojos, por tu forma tan bonita de tratarme y por la confianza que estamos construyendo. Gracias por hacer que lo cotidiano tenga algo especial.</p>
+  <p>No sé todo lo que nos espera, pero sí sé que me hace mucha ilusión seguir descubriéndolo contigo.</p>
+  <div class="signature">Te quiero, Laura. ♥</div>
+  <p style="font-size:13px;margin-top:28px">José Miguel · 30 de diciembre de 2026</p>
+ </div>
+</section>
+<div class="footer">HECHO CON CARIÑO · 4 MESES · JOSÉ MIGUEL &amp; LAURA</div>
+
+
+
+<script>
+(() => {
+  const cover = document.getElementById('opening');
+  const button = document.getElementById('openSurprise');
+  if (!cover || !button) return;
+  button.addEventListener('click', () => {
+    cover.classList.add('closed');
+    document.body.classList.remove('locked');
+    window.setTimeout(() => cover.remove(), 1100);
+  }, { once: true });
+})();
+</script>
+
+</body>
+</html>
